@@ -111,6 +111,16 @@ async def mimic(ctx, *, arg):
     await ctx.send(arg)
 
 @bot.hybrid_command()
+async def dir(ctx, *, arg):
+    await ctx.send(arg.replace("\\", "/"))
+
+@bot.tree.context_menu(name="Forward slash directory")
+@app_commands.allowed_installs(guilds=True, users=True)
+@app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
+async def directory(interaction: discord.Interaction, message: discord.Message):
+    await interaction.response.send_message(message.content.replace("\\", "/"))
+
+@bot.hybrid_command()
 async def help(ctx, category: Literal["game"] | None = None):
     if not category:
         embcontent = help_content("general")
