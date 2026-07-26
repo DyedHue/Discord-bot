@@ -9,6 +9,7 @@ from games.game2048 import game2048
 from games.tictactoe import GameStartView, TicTacToeGame
 from typing import Literal
 import hashlib
+from gif_search import setup_gif_command
 
 # 1. Load configuration and token
 load_dotenv()
@@ -22,6 +23,9 @@ intents.members = True
 bot = commands.Bot(command_prefix='.', intents=intents, help_command=None)
 BIRBOPOLIS_GUILD_ID = discord.Object(id=1067041754169221150)
 
+# Setup gif command
+setup_gif_command(bot)
+
 # 2. Helper functions
 def help_content(category):
     embed = discord.Embed(color=discord.Color.blue())
@@ -32,6 +36,7 @@ def help_content(category):
         # embed.add_field(name="grape", value="Grape someone 🥀", inline=False)
         embed.add_field(name="howgay", value="Check how gay someone is 🏳️‍🌈", inline=False)
         embed.add_field(name="mimic", value="Copy what you say", inline=False)
+        embed.add_field(name="gif", value="Search for a gif on Giphy and browse through results", inline=False)
         embed.add_field(name="game", value="Start playing a game\n `.help game` to see available games", inline=False)
         embed.set_footer(text="More features on the way!")
 
@@ -109,10 +114,6 @@ async def howgay(ctx, arg: discord.Member):
 @bot.hybrid_command()
 async def mimic(ctx, *, arg):
     await ctx.send(arg)
-
-@bot.hybrid_command()
-async def dir(ctx, *, arg):
-    await ctx.send(arg.replace("\\", "/"))
 
 @bot.tree.context_menu(name="Forward slash directory")
 @app_commands.allowed_installs(guilds=True, users=True)
