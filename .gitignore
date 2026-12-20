@@ -2,3 +2,4 @@
 .vscode/
 discord.log
 *.pyc
+forum_forwards.sqlite3
